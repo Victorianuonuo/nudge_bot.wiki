@@ -8,8 +8,24 @@ Instructions on how to get Google Calendar API key can be found [here](https://m
 ## Access process: OAuth 2.0 
 To allow users to get access from Slack, we need to use OAuth 2.0 to achieve so. 
 ### Trigger
-To enable users to get their Google 
+There should be a starting point to allow users to begin the process. For our Slack chatbot, simply give users a button to click on to start the process.  
 
 ```javascript
-var testing = testing
+function authenticate(slackID){
+    bot.postMessage(slackID, 'Please click the following button to activate your account' , {
+    as_user:true,
+    "attachments": [
+        {
+            "fallback": "activate",
+            "actions": [
+                {
+                    "type": "button",
+                    "text": "connect",
+                    "url": process.env.DOMAIN + '/apikey/googlecalendar/oauth?auth_id='+slackID
+                }
+            ]
+        }
+    ]
+    });
+}
 ```
