@@ -1,1 +1,1 @@
-Welcome to the nudge_bot wiki!
+This is an introduction to nudge_bot project.
