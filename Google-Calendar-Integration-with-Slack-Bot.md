@@ -29,3 +29,4 @@ function authenticate(slackID){
     });
 }
 ```
+This is a function to generate a link button in Slack chatbot. The Slack button format could be seen here. The url should be what you have defined in the Google API interface. In order to map each user's access token to their Slack IDs, we will add a new query after the url.  
