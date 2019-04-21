@@ -7,7 +7,7 @@ Instructions on how to get Google Calendar API key can be found [here](https://m
 
 ## Access process: OAuth 2.0 
 To allow users to get access from Slack, we need to use OAuth 2.0 to achieve so. 
-# Trigger
+### Trigger
 To enable users to get their Google 
 
 ```javascript
