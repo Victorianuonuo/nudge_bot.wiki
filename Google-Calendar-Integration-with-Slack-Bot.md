@@ -56,3 +56,50 @@ router.get('/googlecalendar/oauth', function(req, res){
 })
 ```
 ### Callback
+```javascript
+router.get('/googlecalendar/connect/callback', function(req, res) {
+    const code = req.query.code;
+    var slackID = JSON.parse(decodeURIComponent(req.query.state)).auth_id;
+    var oauth2Client = new google.auth.OAuth2(
+        process.env.GOOGLE_CLIENT_ID,
+        process.env.GOOGLE_CLIENT_SECRET,
+        process.env.DOMAIN + '/apikey/googlecalendar/connect/callback'
+    )
+    oauth2Client.getToken(code, function (err, tokens) {
+        if(err) {
+            console.log(err);
+        } else {
+            //set credentials. not entirely sure what this does but necessary for google plus
+            //when a person gives access to their google calendar, we also make a request to google plus
+            //with their oauth2client in order to get their email address which is then saved in the user object
+            //in mongodb.
+            oauth2Client.setCredentials(tokens);
+            var plus = google.plus('v1');
+            plus.people.get({auth: oauth2Client, userId: 'me'}, function(err, person){
+                if(err){
+                    console.log(err);
+                } else {
+                    var tempEmail = person.data.emails[0].value;
+                    let auth_id = JSON.parse(decodeURIComponent(req.query.state));
+                    var newUser = new User({
+                        token: tokens,
+                        slackID: slackID,
+                        auth_id: auth_id.auth_id,
+                        email: tempEmail
+                    });
+                    newUser.save()
+                    .then( () => {
+                        res.status(200).send("Your account was successfuly authenticated");
+                        bot.postMessage(slackID, "Congratulations! You are successfully connected to google calendar. Reminders for every day's events will come in at 7 am.", {as_user:true});
+                        setTimeout(authenResuetime(slackID), 1000);
+                    })
+                    .catch((err) => {
+                        res.status(400).json({error:err});
+                        bot.postMessage(slackID, "Ooops!!! Error occurs! Please try again by saying Hi to me!", {as_user:true});
+                    })
+                }
+            });
+        }
+    });
+})
+```
