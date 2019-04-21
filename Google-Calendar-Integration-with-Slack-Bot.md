@@ -30,4 +30,28 @@ function authenticate(slackID){
 }
 ```
 This is a function to generate a link button in Slack chatbot. The Slack button format could be seen [here](https://api.slack.com/docs/message-buttons). The url should be what you have defined in the Google API interface. In order to map each user's access token to their Slack IDs (slackID), we will add a new query after the url.
-  
+
+### Oauth
+```javascript
+router.get('/googlecalendar/oauth', function(req, res){
+    var oauth2Client = new google.auth.OAuth2(
+        process.env.GOOGLE_CLIENT_ID,
+        process.env.GOOGLE_CLIENT_SECRET,
+        process.env.DOMAIN + '/apikey/googlecalendar/connect/callback'
+    )
+    var url = oauth2Client.generateAuthUrl({
+        access_type: 'offline',
+        prompt: 'consent',
+        scope: [
+            'https://www.googleapis.com/auth/userinfo.profile',
+            'email',
+            'https://www.googleapis.com/auth/calendar.readonly'
+        ],
+        state: encodeURIComponent(JSON.stringify({
+            auth_id: req.query.auth_id
+        }))
+    });
+    var slackID = req.query.auth_id;
+    res.redirect(url);
+})
+```
