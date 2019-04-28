@@ -13,7 +13,6 @@ See the [instructions](http://fredrik.anderzon.se/2017/01/17/setting-up-a-free-m
 * [Oauth 2.0 Connection: Slack](https://github.com/Victorianuonuo/nudge_bot/wiki/Oauth-2.0-Connection:-Slack)
 
 ## Features
-### Developed with RescueTime 
 * Weekly goals 
 * Short focus
 * Distraction 
