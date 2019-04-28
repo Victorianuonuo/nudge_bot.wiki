@@ -1,5 +1,5 @@
 ## GIF Resource:
-[giphy](https://giphy.com/)
+We get all the GIFs from [giphy](https://giphy.com/). **Notice:** some GIFs might not be displayed in the Slack message due to file size. 
 
 ## GIFs that encourage users who achieved their goals
 All the links are stored in `made_it_gif` array in `util.js`.
