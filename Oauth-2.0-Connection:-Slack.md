@@ -1,3 +1,32 @@
 ## Prerequisites
 1. Slack ID and Slack secret: More [reference](https://api.slack.com/docs/oauth) here
 2. npm install [passport-slack-oauth2](https://github.com/nmaves/passport-slack-oauth2) to integrate Slack authentication in the chatbot application. 
+
+## Access process: OAuth 2.0
+After the user connects their account via Oauth2, an access token will be created. That access token must be included in each API request. The user can revoke access to a service at any time.
+
+### Trigger
+There should be a starting point to allow users to begin the process. For our Slack chatbot, simply give users a button to click on to start the process.
+```javascript
+function authenSlack(slackID){
+    bot.postMessage(slackID, 'Please click the following button to add Slack as a data source.' , {
+    as_user:true,
+    "attachments": [
+        {
+            "fallback": "activate",
+            "actions": [
+                {
+                    "type": "button",
+                    "text": "connect",
+                    "url": process.env.DOMAIN + '/apikey/slack/oauth?auth_id='+slackID
+                }
+            ]
+        }
+    ]
+    });
+}
+```
+This is a function to generate a link button in Slack chatbot. The Slack button format could be seen [here](https://api.slack.com/docs/message-buttons). In order to map each user's access token to their Slack IDs (slackID), we will add a new query after the url.
+
+### Configure Slack strategy with Passport
+The RescueTime authentication strategy authenticates users using a RescueTime account and OAuth 2.0 tokens. The strategy requires a `verify` callback, which accepts these credentials and calls `done` providing a user, as well as `options` specifying a client ID, client secret, and callback URL.
