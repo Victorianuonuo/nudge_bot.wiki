@@ -39,6 +39,7 @@ passport.use(new RescueTimeStrategy({
     scope: ['time_data', 'category_data', 'productivity_data', 'alert_data', 'highlight_data', 'focustime_data']
   },
   function(req, accessToken, refreshToken, profile, done) {
+    // save user data into the database
     Apikey.findOne({slackID: req.query.state}).exec(function(err, apikey){
         if(err){
             done(err, apikey);
