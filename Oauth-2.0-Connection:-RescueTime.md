@@ -27,3 +27,39 @@ function authenResuetime(slackID){
 }
 ```
 This is a function to generate a link button in Slack chatbot. The Slack button format could be seen [here](https://api.slack.com/docs/message-buttons). In order to map each user's access token to their Slack IDs (slackID), we will add a new query after the url.
+
+### Passport with RescueTime strategy set up
+```javascript
+passport.use(new RescueTimeStrategy({
+    clientID: process.env.RESCUETIME_ID,
+    clientSecret: process.env.RESCUETIME_SECRET,
+    callbackURL: process.env.DOMAIN+"/apikey/rescuetime/callback",
+    passReqToCallback: true,
+    scope: ['time_data', 'category_data', 'productivity_data', 'alert_data', 'highlight_data', 'focustime_data']
+  },
+  function(req, accessToken, refreshToken, profile, done) {
+    Apikey.findOne({slackID: req.query.state}).exec(function(err, apikey){
+        if(err){
+            done(err, apikey);
+        } else {
+            if(apikey){
+                var newApikey = apikey;
+                newApikey.rescuetime_key = accessToken;
+            }else{
+                var newApikey = new Apikey({
+                    slackID: req.query.state,
+                    rescuetime_key: accessToken,
+                });
+            }
+            newApikey.save()
+            .then( () => {
+                done(err, newApikey);
+            })
+            .catch((err) => {
+                done(err, newApikey);
+            });
+        }
+    });
+  }
+));
+```
