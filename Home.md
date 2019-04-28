@@ -9,7 +9,8 @@ See the [instructions](https://medium.com/@alexstroulger/how-to-build-a-slackbot
 * [Oauth 2.0 Connection: Google Calendar](https://github.com/Victorianuonuo/nudge_bot/wiki/Oauth-2.0-Connection:-Google-Calendar)
 * [Oauth 2.0 Connection: Slack](https://github.com/Victorianuonuo/nudge_bot/wiki/Oauth-2.0-Connection:-Slack)
 
-## Features with RescueTime
-* Weekly goals
+## Features
+### Developed with RescueTime 
+* Weekly goals 
 * Short focus
 * Distraction 
