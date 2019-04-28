@@ -64,3 +64,25 @@ passport.use(new RescueTimeStrategy({
   }
 ));
 ```
+
+### Authenticate Requests
+Use `passport.authenticate()`, specifying the `'rescuetime'` strategy, to authenticate requests.
+```javascript
+router.get('/rescuetime/oauth', function(req, res, next) {
+    var slackID = req.query.auth_id;
+    passport.authenticate('rescuetime', {state: slackID})(req, res, next);
+});
+router.get('/rescuetime/callback',
+  passport.authenticate('rescuetime', { failureRedirect: '/apikey/rescuetime/callback', session: false }),
+  function(req, res) {
+    var slackID = req.query.state;
+    // Successful authentication, redirect home.
+    if(slackID){
+        bot.postMessage(slackID, "Congratulations! You successfully add rescuetime.", {as_user:true});
+        res.status(200).send("Your account was successfully authenticated");
+    }else{
+        bot.postMessage(slackID, "Ooops! Something went wrong! Please try again!", {as_user:true});
+        res.status(400).send("Your slackID is missing when call back!");
+    }
+  });
+```
