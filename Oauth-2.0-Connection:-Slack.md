@@ -29,4 +29,40 @@ function authenSlack(slackID){
 This is a function to generate a link button in Slack chatbot. The Slack button format could be seen [here](https://api.slack.com/docs/message-buttons). In order to map each user's access token to their Slack IDs (slackID), we will add a new query after the url.
 
 ### Configure Slack strategy with Passport
-The RescueTime authentication strategy authenticates users using a RescueTime account and OAuth 2.0 tokens. The strategy requires a `verify` callback, which accepts these credentials and calls `done` providing a user, as well as `options` specifying a client ID, client secret, and callback URL.
+The Slack authentication strategy authenticates users using a Slack account and OAuth 2.0 tokens. The strategy requires a `verify` callback, which accepts these credentials and calls `done` providing a user, as well as `options` specifying a client ID, client secret, and callback URL.
+```javascript
+passport.use(new SlackStrategy({
+    clientID: process.env.SLACK_ID,
+    clientSecret: process.env.SLACK_SECRET,
+    callbackURL: process.env.DOMAIN+"/apikey/slack/callback",
+    skipUserProfile: false, // default
+    passReqToCallback: true,
+    scope: ['users:read', 'identity.basic']
+  },
+  (req, accessToken, refreshToken, profile, done) => {
+    // save user data into the database
+    SlackKey.findOne({slackID: req.query.state}).exec(function(err, apikey){
+        if(err){
+            done(err, apikey);
+        } else {
+            if(apikey){
+                var newApikey = apikey;
+                newApikey.access_token = accessToken;
+            }else{
+                var newApikey = new SlackKey({
+                    slackID: req.query.state,
+                    access_token: accessToken,
+                });
+            }
+            newApikey.save()
+            .then( () => {
+                done(err, newApikey);
+            })
+            .catch((err) => {
+                done(err, newApikey);
+            });
+        }
+    });
+  }
+));
+```
