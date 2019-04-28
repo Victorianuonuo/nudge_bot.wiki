@@ -18,6 +18,6 @@ See the [instructions](http://fredrik.anderzon.se/2017/01/17/setting-up-a-free-m
 * Distraction 
 
 ## Utilities
-* GIFs
+* [GIFs](https://github.com/Victorianuonuo/nudge_bot/wiki/Utility:-GIFs)
 * Scheduled Tasks 
 * Quick Reactions
