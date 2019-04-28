@@ -2,3 +2,6 @@ This is a developer guide for **Slack chatbot**. This chatbot focuses on product
 The chatbot integrates with **Google Calendar** and **RescueTime**.
 
 ## Oauth 2.0 Integration 
+* RescueTime
+* Google Calendar
+* Slack
