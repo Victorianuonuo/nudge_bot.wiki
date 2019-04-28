@@ -28,7 +28,7 @@ function authenResuetime(slackID){
 ```
 This is a function to generate a link button in Slack chatbot. The Slack button format could be seen [here](https://api.slack.com/docs/message-buttons). In order to map each user's access token to their Slack IDs (slackID), we will add a new query after the url.
 
-### Configure RescueTime strategy
+### Configure RescueTime strategy with Passport
 The RescueTime authentication strategy authenticates users using a RescueTime account and OAuth 2.0 tokens. The strategy requires a `verify` callback, which accepts these credentials and calls `done` providing a user, as well as `options` specifying a client ID, client secret, and callback URL.
 ```javascript
 passport.use(new RescueTimeStrategy({
