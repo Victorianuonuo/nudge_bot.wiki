@@ -7,7 +7,7 @@ See the [instructions](https://medium.com/@alexstroulger/how-to-build-a-slackbot
 ## Database Setup: MongoDB
 See the [instructions](http://fredrik.anderzon.se/2017/01/17/setting-up-a-free-mongodb-database-on-mlab-and-connecting-to-it-with-node-js/) here.
 
-## Oauth 2.0 Integration 
+## Oauth 2.0 Connection 
 * [Oauth 2.0 Connection: RescueTime](https://github.com/Victorianuonuo/nudge_bot/wiki/Oauth-2.0-Connection:-RescueTime)
 * [Oauth 2.0 Connection: Google Calendar](https://github.com/Victorianuonuo/nudge_bot/wiki/Oauth-2.0-Connection:-Google-Calendar)
 * [Oauth 2.0 Connection: Slack](https://github.com/Victorianuonuo/nudge_bot/wiki/Oauth-2.0-Connection:-Slack)
