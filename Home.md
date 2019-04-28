@@ -19,5 +19,5 @@ See the [instructions](http://fredrik.anderzon.se/2017/01/17/setting-up-a-free-m
 
 ## Utilities
 * [GIFs](https://github.com/Victorianuonuo/nudge_bot/wiki/Utility:-GIFs)
-* Scheduled Tasks 
+* [Scheduled Tasks](https://github.com/Victorianuonuo/nudge_bot/wiki/Utility:-Scheduled-Tasks)
 * Quick Reactions
