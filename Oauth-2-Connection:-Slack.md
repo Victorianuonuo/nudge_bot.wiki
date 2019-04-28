@@ -1,3 +1,0 @@
-## Prerequisites
-1. Slack ID and Slack secret: Contact [RescueTime](https://www.rescuetime.com/contact) to set up an Oauth2 application. You will have to send them your domain name. After a few weekdays, they will give you the secret and id for Oauth2 connection. 
-2. npm install [passport-slack-oauth2](https://github.com/nmaves/passport-slack-oauth2) to integrate Slack authentication in the chatbot application. 
