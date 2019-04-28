@@ -17,3 +17,8 @@ See the [instructions](http://fredrik.anderzon.se/2017/01/17/setting-up-a-free-m
 * Weekly goals 
 * Short focus
 * Distraction 
+
+## Utilities
+* GIFs
+* CronTime 
+* Quick Reactions
