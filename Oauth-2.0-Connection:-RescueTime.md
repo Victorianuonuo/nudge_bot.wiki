@@ -72,6 +72,8 @@ router.get('/rescuetime/oauth', function(req, res, next) {
     var slackID = req.query.auth_id;
     passport.authenticate('rescuetime', {state: slackID})(req, res, next);
 });
+```
+```javascript
 router.get('/rescuetime/callback',
   passport.authenticate('rescuetime', { failureRedirect: '/apikey/rescuetime/callback', session: false }),
   function(req, res) {
