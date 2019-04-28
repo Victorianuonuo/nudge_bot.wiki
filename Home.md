@@ -19,5 +19,5 @@ See the [instructions](http://fredrik.anderzon.se/2017/01/17/setting-up-a-free-m
 
 ## Utilities
 * GIFs
-* CronTime 
+* Scheduled Tasks 
 * Quick Reactions
