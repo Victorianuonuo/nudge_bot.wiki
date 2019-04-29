@@ -5,6 +5,7 @@ npm install [Cron](https://github.com/kelektiv/node-cron) to set time and schedu
 Use [cron schedule expressions convert](https://crontab.guru/) to convert time into cron expression.
 
 ## Scheduled tasks
+Start `dailyCheck(is_print)` function at 7:00 am everyday. 
 ```javascript
 const startCronJob = function(time, is_print=false){
     var job = new CronJob({
