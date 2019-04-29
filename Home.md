@@ -4,6 +4,9 @@ The chatbot integrates with **Google Calendar** and **RescueTime**.
 ## Slack Chatbot Setup
 See the [instructions](https://medium.com/@alexstroulger/how-to-build-a-slackbot-600635b12a38) here.
 
+## Server Setup
+We use Node.js and [heroku](https://devcenter.heroku.com/articles/getting-started-with-nodejs) for this project.
+
 ## Database Setup: MongoDB
 See the [instructions](http://fredrik.anderzon.se/2017/01/17/setting-up-a-free-mongodb-database-on-mlab-and-connecting-to-it-with-node-js/) here.
 
