@@ -6,6 +6,15 @@ See the [instructions](https://medium.com/@alexstroulger/how-to-build-a-slackbot
 
 ## Server Setup
 We use Node.js and [heroku](https://devcenter.heroku.com/articles/getting-started-with-nodejs) for this project.
+<br>
+To avoid free edition Heroku fell asleep, write code below to keep the server awake.
+```javascript
+setInterval(function() {
+    https.get(process.env.DOMAIN);
+    console.log("keepwake");
+}, 300000); // every 5 minutes (300000)
+//This is for the wake process, mongthly quoto limited
+```
 
 ## Database Setup: MongoDB
 See the [instructions](http://fredrik.anderzon.se/2017/01/17/setting-up-a-free-mongodb-database-on-mlab-and-connecting-to-it-with-node-js/) here.
