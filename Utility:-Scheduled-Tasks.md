@@ -44,7 +44,7 @@ const startWeeklyPlanner = function(){
     job.start();
 }
 ```
-
+function `dailyReminder()` executed at 7:30 from Tuesday to Saturday
 ```javascript
 const startDailyReminder = function(){
     var job = new CronJob({
@@ -57,6 +57,7 @@ const startDailyReminder = function(){
     job.start();
 }
 ```
+function `shareLinksDaily()` executed at 1:00
 ```javascript
 const startShareLinksDaily = function(){
     var job = new CronJob({
@@ -69,6 +70,7 @@ const startShareLinksDaily = function(){
     job.start();
 }
 ```
+function `shareLinksDailyReport()` executed at 7:15
 ```javascript
 const startShareLinksDailyReport = function(){
     var job = new CronJob({
