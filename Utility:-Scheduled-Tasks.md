@@ -18,6 +18,7 @@ const startCronJob = function(time, is_print=false){
     job.start();
 }
 ```
+Last 30 minutes at 01 or 31 in every hour calling `distractionCheck()`
 ```javascript
 const startDistractionCheck = function(){
     var job = new CronJob({
@@ -30,6 +31,7 @@ const startDistractionCheck = function(){
     job.start();
 }
 ```
+Every Monday at 7:30 am call `weeklyPlanner()`
 ```javascript
 const startWeeklyPlanner = function(){
     var job = new CronJob({
@@ -42,6 +44,7 @@ const startWeeklyPlanner = function(){
     job.start();
 }
 ```
+
 ```javascript
 const startDailyReminder = function(){
     var job = new CronJob({
